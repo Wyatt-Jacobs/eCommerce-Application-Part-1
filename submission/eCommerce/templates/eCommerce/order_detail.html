@@ -1,0 +1,14 @@
+{% extends 'eCommerce/base.html' %}
+{% block content %}
+<h2>Order #{{ order.pk }}</h2>
+<p class="muted">{{ order.created_at|date:"Y-m-d H:i" }}</p>
+<table>
+  <tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+  {% for i in order.items.all %}
+  <tr><td>{% if i.product %}<a href="{% url 'eCommerce:product_detail' i.product.pk %}">{{ i.product_name }}</a>{% else %}{{ i.product_name }}{% endif %}</td>
+      <td>{{ i.quantity }}</td><td>R{{ i.unit_price }}</td><td>R{{ i.line_total }}</td></tr>
+  {% endfor %}
+  <tr><th colspan="3">Total</th><th>R{{ order.total }}</th></tr>
+</table>
+<p class="muted">An invoice was emailed to you. You can now leave verified reviews on these products.</p>
+{% endblock %}

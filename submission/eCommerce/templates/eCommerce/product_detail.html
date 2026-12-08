@@ -1,0 +1,33 @@
+{% extends 'eCommerce/base.html' %}
+{% block content %}
+<h2>{{ product.name }}</h2>
+<p>{{ product.description }}</p>
+<p><strong>R{{ product.price }}</strong> · {{ product.stock }} in stock ·
+   Sold by <a href="{% url 'eCommerce:store_detail' product.store.pk %}">{{ product.store.name }}</a></p>
+{% if owner %}
+  <p><a class="btn" href="{% url 'eCommerce:edit_product' product.pk %}">Edit</a>
+     <a class="btn danger" href="{% url 'eCommerce:delete_product' product.pk %}">Delete</a></p>
+{% endif %}
+{% if can_buy and product.stock > 0 %}
+  <form method="post" action="{% url 'eCommerce:add_to_cart' %}">{% csrf_token %}
+    <input type="hidden" name="item" value="{{ product.pk }}">
+    <label>Quantity</label>
+    <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" style="width:80px">
+    <button class="btn">Add to cart</button>
+  </form>
+{% elif can_buy %}<p class="muted">Out of stock.</p>{% endif %}
+
+<h3>Reviews</h3>
+{% for r in reviews %}
+  <p><strong>{{ r.user.username }}</strong> — {{ r.rating }}/5
+     {% if r.verified %}<span class="badge ok">Verified purchase</span>{% else %}<span class="badge">Unverified</span>{% endif %}
+     <br>{{ r.comment }}</p>
+{% empty %}<p class="muted">No reviews yet.</p>{% endfor %}
+
+{% if review_form %}
+  <h4>Leave a review</h4>
+  <form method="post" action="{% url 'eCommerce:leave_review' product.pk %}">{% csrf_token %}
+    {{ review_form.as_p }}<button class="btn">Submit review</button>
+  </form>
+{% endif %}
+{% endblock %}

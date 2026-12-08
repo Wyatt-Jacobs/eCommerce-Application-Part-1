@@ -1,0 +1,14 @@
+{% extends 'eCommerce/base.html' %}
+{% block content %}
+<h1>Welcome to GrabSomeMore</h1>
+{% if user.is_authenticated %}
+  <p>Hello, {{ user.username }}!</p>
+  {% if perms.eCommerce.add_store %}
+    <p>You are a <strong>vendor</strong>. <a href="{% url 'eCommerce:my_stores' %}">Manage your stores</a>.</p>
+  {% elif perms.eCommerce.add_order %}
+    <p>You are a <strong>buyer</strong>. <a href="{% url 'eCommerce:products' %}">Browse products</a>.</p>
+  {% endif %}
+{% else %}
+  <p>Please <a href="{% url 'eCommerce:login' %}">log in</a> or <a href="{% url 'eCommerce:register' %}">register</a> as a buyer or a vendor.</p>
+{% endif %}
+{% endblock %}

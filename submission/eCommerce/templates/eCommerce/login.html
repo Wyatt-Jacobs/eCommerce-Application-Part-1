@@ -1,0 +1,13 @@
+{% extends 'eCommerce/base.html' %}
+{% block content %}
+<h2>Log in</h2>
+{% if error %}<p class="msg error">{{ error }}</p>{% endif %}
+<form method="post">{% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.GET.next }}">
+  <label>Username</label><br><input name="username" required><br>
+  <label>Password</label><br><input type="password" name="password" required><br>
+  <button class="btn">Log in</button>
+</form>
+<p><a href="{% url 'eCommerce:forgot_password' %}">Forgot your password?</a> ·
+   <a href="{% url 'eCommerce:register' %}">Register</a></p>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'eCommerce/base.html' %}
+{% block content %}
+<h2>{{ title }}</h2>
+{% if mine %}<p><a class="btn" href="{% url 'eCommerce:create_store' %}">+ Create a store</a></p>{% endif %}
+{% for store in stores %}
+  <p><a href="{% url 'eCommerce:store_detail' store.pk %}"><strong>{{ store.name }}</strong></a>
+     <span class="muted">by {{ store.vendor.username }}</span></p>
+{% empty %}<p class="muted">No stores yet.</p>{% endfor %}
+{% endblock %}

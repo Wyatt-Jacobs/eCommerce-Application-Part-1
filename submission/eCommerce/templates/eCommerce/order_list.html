@@ -1,0 +1,7 @@
+{% extends 'eCommerce/base.html' %}
+{% block content %}
+<h2>My orders</h2>
+{% for o in orders %}
+  <p><a href="{% url 'eCommerce:order_detail' o.pk %}">Order #{{ o.pk }}</a> — {{ o.created_at|date:"Y-m-d H:i" }} — R{{ o.total }}</p>
+{% empty %}<p class="muted">No orders yet.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GrabSomeMore{% endblock %}</title>
+  <style>
+    body{font-family:system-ui,sans-serif;margin:0;background:#f5f6f8;color:#222}
+    nav{background:#1f3a5f;padding:.8rem 1.2rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+    nav a,nav button{color:#fff;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+    nav .spacer{flex:1}
+    main{max-width:860px;margin:1.5rem auto;background:#fff;padding:1.5rem;border-radius:8px}
+    table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #ddd}
+    .msg{padding:.6rem 1rem;border-radius:6px;margin-bottom:.8rem;background:#e8f0fe}
+    .msg.error{background:#fde8e8}.msg.success{background:#e6f6ea}
+    .btn{display:inline-block;background:#1f3a5f;color:#fff;padding:.45rem .9rem;border:0;border-radius:6px;cursor:pointer;text-decoration:none;font:inherit}
+    .btn.danger{background:#b3261e}.muted{color:#666}.errorlist{color:#b3261e;padding-left:1rem}
+    input,select,textarea{padding:.4rem;margin:.2rem 0 .8rem;width:100%;max-width:420px;box-sizing:border-box}
+    input[type=radio]{width:auto}.badge{font-size:.75rem;padding:.1rem .5rem;border-radius:10px;background:#ddd}
+    .badge.ok{background:#c8e6c9}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="{% url 'eCommerce:home' %}"><strong>GrabSomeMore</strong></a>
+  {% if user.is_authenticated %}
+    {% if perms.eCommerce.view_product %}<a href="{% url 'eCommerce:products' %}">Products</a>{% endif %}
+    {% if perms.eCommerce.view_store %}<a href="{% url 'eCommerce:stores' %}">Stores</a>{% endif %}
+    {% if perms.eCommerce.add_store %}<a href="{% url 'eCommerce:my_stores' %}">My stores</a>{% endif %}
+    {% if perms.eCommerce.add_order %}
+      <a href="{% url 'eCommerce:cart' %}">Cart</a>
+      <a href="{% url 'eCommerce:orders' %}">My orders</a>
+    {% endif %}
+    <span class="spacer"></span>
+    <span>{{ user.username }}</span>
+    <a href="{% url 'eCommerce:logout' %}">Log out</a>
+  {% else %}
+    <span class="spacer"></span>
+    <a href="{% url 'eCommerce:login' %}">Log in</a>
+    <a href="{% url 'eCommerce:register' %}">Register</a>
+  {% endif %}
+</nav>
+<main>
+  {% for message in messages %}<div class="msg {{ message.tags }}">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

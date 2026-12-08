@@ -1,0 +1,18 @@
+{% extends 'eCommerce/base.html' %}
+{% block content %}
+<h2>Your cart:</h2>
+{% if cart %}
+<table>
+  <tr><th>Product name</th><th>Quantity</th><th>Price</th><th>Total</th><th></th></tr>
+  {% for line in cart %}
+  <tr><td>{{ line.product.name }}</td><td>{{ line.quantity }}</td>
+      <td>R{{ line.product.price }}</td><td>R{{ line.total }}</td>
+      <td><form method="post" action="{% url 'eCommerce:remove_from_cart' line.product.pk %}">{% csrf_token %}
+        <button class="btn danger">Remove</button></form></td></tr>
+  {% endfor %}
+  <tr><th colspan="3">Total</th><th>R{{ total }}</th><th></th></tr>
+</table>
+<form method="post" action="{% url 'eCommerce:checkout' %}">{% csrf_token %}
+  <p><button class="btn">Checkout</button></p></form>
+{% else %}<p class="muted">Your cart is empty. <a href="{% url 'eCommerce:products' %}">Browse products</a>.</p>{% endif %}
+{% endblock %}
